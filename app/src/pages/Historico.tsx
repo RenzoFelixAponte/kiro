@@ -57,7 +57,7 @@ export default function Historico() {
         <Link className="btn ghost" to="/perfil">Volver</Link>
       </header>
       <div className="content">
-        {error && <div className="card" style={{ color: '#000000' }}>{error}</div>}
+        {error && <div className="card" style={{ color: 'var(--emergency-ink)' }}>{error}</div>}
 
         <div className="card">
           <label className="eyebrow" htmlFor="distrito">Distrito</label>

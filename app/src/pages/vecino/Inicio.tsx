@@ -91,7 +91,7 @@ export default function Inicio() {
             onPointClick={(p) => navigate(`/vecino/punto/${p.id}`)}
           />
           <div className="legend">
-            <span><span className="dot" style={{ background: '#000000' }} />Tú</span>
+            <span><span className="dot" style={{ background: 'var(--water)' }} />Tú</span>
             <span><span className="dot" style={{ background: 'var(--lvl-alerta)' }} />Punto crítico</span>
             <span><span className="dot" style={{ background: 'var(--lvl-atencion)' }} />En observación</span>
             <span><span className="dot" style={{ background: 'var(--history)', opacity: 0.6 }} />Evento anterior</span>

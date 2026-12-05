@@ -136,7 +136,7 @@ export default function Login() {
               <button key={r.id} className="choice" aria-pressed={role === r.id} onClick={() => setRole(r.id)}>
                 <span className="strong" style={{ fontSize: 16 }}>{r.label}</span>
                 <span style={{ fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.4 }}>{r.desc}</span>
-                <span className="small strong" style={{ color: r.ok ? 'var(--ok)' : '#000000' }}>{r.note}</span>
+                <span className="small strong" style={{ color: r.ok ? 'var(--ok)' : 'var(--emergency-ink)' }}>{r.note}</span>
               </button>
             ))}
           </div>

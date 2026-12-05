@@ -6,10 +6,10 @@ import { LEVEL_LABEL } from './ui';
 
 // Leaflet necesita colores reales (no variables CSS) en los trazos SVG
 const HEX: Record<string, string> = {
-  normal: '#D4D4D4',
-  atencion: '#8F8F8F',
-  alerta: '#404040',
-  emergencia: '#000000',
+  normal: '#34C77B',
+  atencion: '#FFC928',
+  alerta: '#FF7A1A',
+  emergencia: '#E5231B',
 };
 
 export const PIURA_CENTER: [number, number] = [-5.1945, -80.62];
@@ -67,7 +67,7 @@ export default function MapView({
           const ll = latlon(f);
           if (!ll) return null;
           const w = Number((f.properties as { weight?: number }).weight ?? 1);
-          return <Circle key={`h${i}`} center={ll} radius={90 * w} pathOptions={{ stroke: false, fillColor: '#000000', fillOpacity: 0.16 }} />;
+          return <Circle key={`h${i}`} center={ll} radius={90 * w} pathOptions={{ stroke: false, fillColor: '#E5231B', fillOpacity: 0.16 }} />;
         })}
 
         {households.map((f, i) => {
@@ -89,7 +89,7 @@ export default function MapView({
           );
         })}
 
-        {route && route.length > 1 && <Polyline positions={route} pathOptions={{ color: '#000000', weight: 5, dashArray: '10 8' }} />}
+        {route && route.length > 1 && <Polyline positions={route} pathOptions={{ color: '#2457FF', weight: 5, dashArray: '10 8' }} />}
 
         {points.map((p) => (
           <CircleMarker
@@ -106,7 +106,7 @@ export default function MapView({
         ))}
 
         {me && (
-          <CircleMarker center={me} radius={8} pathOptions={{ color: '#000000', weight: 5, fillColor: '#FFFFFF', fillOpacity: 1 }}>
+          <CircleMarker center={me} radius={8} pathOptions={{ color: '#2457FF', weight: 5, fillColor: '#FFFFFF', fillOpacity: 1 }}>
             <Tooltip>Tú</Tooltip>
           </CircleMarker>
         )}

@@ -146,7 +146,7 @@ export default function Siniestro() {
               Mensaje {origenTexto === 'ia' ? '· redactado con IA, revísalo' : origenTexto === 'plantilla' ? '· plantilla' : ''}
               <textarea className="input" rows={4} style={{ fontFamily: 'ui-monospace, monospace', fontSize: 13 }} value={message} onChange={(e) => setMessage(noAccents(e.target.value))} />
             </label>
-            <span className="small" style={{ color: message.length > 160 ? '#000000' : 'var(--muted)' }}>
+            <span className="small" style={{ color: message.length > 160 ? 'var(--emergency-ink)' : 'var(--muted)' }}>
               {message.length}/160 caracteres · {preview?.segments_per_sms ?? 1} SMS por persona
             </span>
           </div>

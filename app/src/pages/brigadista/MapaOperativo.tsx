@@ -93,7 +93,7 @@ export default function MapaOperativo() {
               <span className="eyebrow">Ruta de acceso</span>
               <span className="strong" style={{ fontSize: 15 }}>{km(route.distance_m)} · {route.eta_min} min por {route.via}</span>
               {route.warnings.map((w) => (
-                <span key={w} className="row small" style={{ color: '#000000', alignItems: 'flex-start', gap: 6 }}><Icon name="warn" size={16} />{w}</span>
+                <span key={w} className="row small" style={{ color: 'var(--emergency-ink)', alignItems: 'flex-start', gap: 6 }}><Icon name="warn" size={16} />{w}</span>
               ))}
             </div>
           )}

@@ -76,7 +76,7 @@ export default function Vigilancia() {
               <span className="strong" style={{ fontSize: 14 }}>{SIGNAL_LABEL[f.signal]}</span>
               <span className="small muted">{ago(f.taken_at)}{f.verified ? ' · verificada' : ''}</span>
             </div>
-            <span className="dot" style={{ background: f.signal === 'normal' ? 'var(--lvl-normal)' : '#000000' }} />
+            <span className="dot" style={{ background: f.signal === 'normal' ? 'var(--lvl-normal)' : 'var(--lvl-alerta)' }} />
           </div>
         ))}
 

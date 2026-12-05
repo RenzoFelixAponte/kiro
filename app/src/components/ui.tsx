@@ -33,7 +33,7 @@ export function LevelScale({ level }: { level: Level }) {
     <div className="scale" role="img" aria-label={`Nivel ${LEVEL_LABEL[level]}, ${idx + 1} de 4`}>
       {levels.map((l, i) => (
         <div key={l} className="stack" style={{ gap: 4 }}>
-          <span className={`bar${i <= idx ? ' on' : ''}`} style={{ height: 8 + i * 8 }} />
+          <span className={`bar${i <= idx ? ' on' : ''}`} style={{ height: 8 + i * 8, ...(i <= idx ? { background: `var(--lvl-${l})` } : null) }} />
           <span className="small" style={{ fontWeight: i === idx ? 800 : 400, color: i === idx ? 'var(--ink)' : 'var(--muted)' }}>
             {LEVEL_LABEL[l]}
           </span>

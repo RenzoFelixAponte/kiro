@@ -41,7 +41,7 @@ export default function Tablero() {
       <div className="content">
         <div className="grid2">
           <div className="stat"><span className="lbl">Fotos hoy</span><span className="num">{summary?.photos_today ?? '—'}</span></div>
-          <div className="stat"><span className="lbl">En Alerta o más</span><span className="num" style={{ color: '#000000' }}>{summary?.points_alert ?? '—'}</span></div>
+          <div className="stat"><span className="lbl">En Alerta o más</span><span className="num" style={{ color: 'var(--emergency-ink)' }}>{summary?.points_alert ?? '—'}</span></div>
           <div className="stat"><span className="lbl">Brigadas activas</span><span className="num">{summary?.brigades_active ?? '—'}</span></div>
           <div className="stat"><span className="lbl">Foto → brigada</span><span className="num">{summary?.avg_response_min != null ? `${summary.avg_response_min} min` : '—'}</span></div>
         </div>
@@ -70,7 +70,7 @@ export default function Tablero() {
               <div style={{ height: 6, width: `${r.score}%`, background: LEVEL_COLOR[r.point.level] }} />
             </div>
             <div className="between">
-              <span className="small strong" style={{ color: r.has_brigade ? 'var(--muted)' : '#000000' }}>{r.status}</span>
+              <span className="small strong" style={{ color: r.has_brigade ? 'var(--muted)' : 'var(--emergency-ink)' }}>{r.status}</span>
               <div className="row" style={{ gap: 6 }}>
                 {!r.has_brigade && <button className="btn ghost small" onClick={() => assign(r)}>Asignar</button>}
                 <Link className="btn ghost small" to={`/autoridad/siniestro/${r.point.id}`}>Siniestro</Link>

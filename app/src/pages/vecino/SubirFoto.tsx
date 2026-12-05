@@ -21,7 +21,7 @@ const SIGNALS: { id: Signal; level: 'Control' | 'Alerta' | 'Atención' }[] = [
   { id: 'caudal', level: 'Alerta' },
   { id: 'obstruido', level: 'Atención' },
 ];
-const TAG_COLOR = { Control: '#262626', Alerta: '#000000', 'Atención': '#000000' };
+const TAG_COLOR = { Control: '#15803d', Alerta: '#c4180f', 'Atención': '#a16207' };
 
 export default function SubirFoto() {
   const { user } = useAuth();

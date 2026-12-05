@@ -62,7 +62,8 @@ const WATER_FRAG = /* glsl */ `
   void main() {
     float s = fract(vXZ.y * 2.0 + sin(vXZ.x * 1.5 + uTime * 0.8) * 0.25 - uTime * 0.15);
     float stripe = smoothstep(0.0, 0.05, s) * (1.0 - smoothstep(0.05, 0.1, s));
-    gl_FragColor = vec4(vec3(stripe * 0.55), 0.95);
+    vec3 deep = vec3(0.141, 0.341, 1.0);
+    gl_FragColor = vec4(mix(deep, vec3(1.0), stripe * 0.7), 0.94);
   }
 `;
 
