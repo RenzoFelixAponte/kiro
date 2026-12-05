@@ -57,7 +57,7 @@ export default function Historico() {
         <Link className="btn ghost" to="/perfil">Volver</Link>
       </header>
       <div className="content">
-        {error && <div className="card" style={{ color: '#B3261E' }}>{error}</div>}
+        {error && <div className="card" style={{ color: '#000000' }}>{error}</div>}
 
         <div className="card">
           <label className="eyebrow" htmlFor="distrito">Distrito</label>
@@ -74,7 +74,7 @@ export default function Historico() {
             <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="&copy; OpenStreetMap" />
             <Encuadre puntos={puntos} />
             {puntos.map((p, i) => (
-              <CircleMarker key={i} center={[p.lat, p.lon]} radius={5} pathOptions={{ color: '#B3261E', fillOpacity: 0.7 }}>
+              <CircleMarker key={i} center={[p.lat, p.lon]} radius={5} pathOptions={{ color: '#000000', fillOpacity: 0.7 }}>
                 <Popup>
                   <b>{p.distrito}</b><br />
                   Código de peligro: {p.codigo_peligro || 'sin dato'}<br />
@@ -97,7 +97,7 @@ export default function Historico() {
               <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}>
                 <span>{d.distrito}</span><b>{d.eventos}</b>
               </span>
-              <span style={{ display: 'block', height: 10, borderRadius: 5, background: d.distrito === elegido ? '#B3261E' : '#d9b8b5', width: `${(d.eventos / maximo) * 100}%` }} />
+              <span style={{ display: 'block', height: 10, borderRadius: 5, background: d.distrito === elegido ? '#000000' : '#D4D4D4', width: `${(d.eventos / maximo) * 100}%` }} />
             </button>
           ))}
         </div>

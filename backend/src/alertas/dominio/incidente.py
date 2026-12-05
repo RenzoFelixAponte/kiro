@@ -1,8 +1,13 @@
-"""Un incidente: un punto del mapa con su tipo de peligro, su distrito y su origen (automático o reportado por una brigada)."""
+"""Un incidente: un punto del mapa con su tipo de peligro, su distrito y su origen.
+
+El origen puede ser automático (INGEMMET), reportado por una brigada o detectado por vecinos
+(tres vecinos distintos con fotos de agua turbia en el mismo punto).
+Los tiempos se guardan para medir cuánto tarda la plataforma: primera señal → difusión a la comunidad.
+"""
 from dataclasses import dataclass
 
 
-ORIGENES = ("automatico", "brigada")
+ORIGENES = ("automatico", "brigada", "vecinos")
 
 
 @dataclass(frozen=True)
@@ -16,6 +21,8 @@ class Incidente:
     fuente: str
     origen: str
     nivel_fuente: object = None
+    primera_senal: str | None = None   # ISO 8601, hora de la primera foto del caso
+    difundido_en: str | None = None    # ISO 8601, hora en que la alerta salió a la comunidad
 
     def __post_init__(self) -> None:
         if self.origen not in ORIGENES:

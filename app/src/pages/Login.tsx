@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { homeForRole, useAuth } from '../auth/AuthContext';
 import { USE_MOCK } from '../api/client';
 import type { Role } from '../api/types';
-import { Icon } from '../components/ui';
+import Quebrada3D from '../components/Quebrada3D';
 import { PIURA_CENTER } from '../components/MapView';
 
 type Step = 'phone' | 'code' | 'profile';
@@ -73,13 +73,14 @@ export default function Login() {
     });
 
   return (
-    <div className="app">
-      <div className="topbar dark" style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '36px 24px 24px', gap: 10 }}>
-        <span style={{ width: 48, height: 48, borderRadius: 14, background: 'var(--action)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name="warn" size={26} color="#fff" />
-        </span>
-        <h1 className="brand" style={{ fontSize: 28 }}>Quebrada Alerta</h1>
-        <span className="sub" style={{ fontSize: 14 }}>Alerta temprana de huaicos e inundaciones en Piura, con fotos de los vecinos.</span>
+    <div className="app login">
+      <div className="hero">
+        <Quebrada3D className="scene" level="normal" cycle />
+      </div>
+      <div className="login-side">
+      <div className="plate">
+        <h1 className="display">Quebrada<br />Alerta</h1>
+        <p>Avisamos a tiempo de huaicos e inundaciones en Piura, con las fotos de los vecinos.</p>
       </div>
 
       {USE_MOCK && (
@@ -94,7 +95,7 @@ export default function Login() {
           <p className="muted">Una autoridad debe aprobar tu perfil. Te avisaremos por SMS.</p>
         </div>
       ) : step === 'phone' ? (
-        <div className="content" style={{ paddingTop: 24 }}>
+        <div className="content" style={{ paddingTop: 20 }}>
           <h2 style={{ fontSize: 20 }}>Ingresa con tu celular</h2>
           <p className="muted" style={{ margin: 0, fontSize: 14 }}>Te enviaremos un código por SMS. No necesitas contraseña.</p>
           <label className="field">
@@ -111,7 +112,7 @@ export default function Login() {
           </button>
         </div>
       ) : step === 'code' ? (
-        <div className="content" style={{ paddingTop: 24 }}>
+        <div className="content" style={{ paddingTop: 20 }}>
           <h2 style={{ fontSize: 20 }}>Escribe el código</h2>
           <p className="muted" style={{ margin: 0, fontSize: 14 }}>Lo enviamos por SMS al {fullPhone}.</p>
           <label className="field">
@@ -135,7 +136,7 @@ export default function Login() {
               <button key={r.id} className="choice" aria-pressed={role === r.id} onClick={() => setRole(r.id)}>
                 <span className="strong" style={{ fontSize: 16 }}>{r.label}</span>
                 <span style={{ fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.4 }}>{r.desc}</span>
-                <span className="small strong" style={{ color: r.ok ? 'var(--ok)' : '#9A5B00' }}>{r.note}</span>
+                <span className="small strong" style={{ color: r.ok ? 'var(--ok)' : '#000000' }}>{r.note}</span>
               </button>
             ))}
           </div>
@@ -163,6 +164,7 @@ export default function Login() {
           </button>
         </div>
       )}
+      </div>
     </div>
   );
 }

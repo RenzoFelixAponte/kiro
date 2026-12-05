@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Pruebas al guardar el backend",
+  "description": "Cada vez que se guarda un archivo Python del backend, corre la suite de pruebas para detectar errores de inmediato.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "backend/src/**/*.py",
+      "backend/tests/**/*.py"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "cd backend && python -m pytest -q tests"
+  }
+}

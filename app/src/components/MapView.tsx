@@ -6,10 +6,10 @@ import { LEVEL_LABEL } from './ui';
 
 // Leaflet necesita colores reales (no variables CSS) en los trazos SVG
 const HEX: Record<string, string> = {
-  normal: '#9FB4CC',
-  atencion: '#F59E0B',
-  alerta: '#C2410C',
-  emergencia: '#6B0F0A',
+  normal: '#D4D4D4',
+  atencion: '#8F8F8F',
+  alerta: '#404040',
+  emergencia: '#000000',
 };
 
 export const PIURA_CENTER: [number, number] = [-5.1945, -80.62];
@@ -67,13 +67,13 @@ export default function MapView({
           const ll = latlon(f);
           if (!ll) return null;
           const w = Number((f.properties as { weight?: number }).weight ?? 1);
-          return <Circle key={`h${i}`} center={ll} radius={90 * w} pathOptions={{ stroke: false, fillColor: '#E8590C', fillOpacity: 0.18 }} />;
+          return <Circle key={`h${i}`} center={ll} radius={90 * w} pathOptions={{ stroke: false, fillColor: '#000000', fillOpacity: 0.16 }} />;
         })}
 
         {households.map((f, i) => {
           const ll = latlon(f);
           if (!ll) return null;
-          return <CircleMarker key={`hh${i}`} center={ll} radius={4} pathOptions={{ color: '#4A5668', weight: 1, fillColor: '#6B7A8F', fillOpacity: 0.9 }} />;
+          return <CircleMarker key={`hh${i}`} center={ll} radius={4} pathOptions={{ color: '#000000', weight: 1, fillColor: '#8F8F8F', fillOpacity: 1 }} />;
         })}
 
         {historical.map((f, i) => {
@@ -81,7 +81,7 @@ export default function MapView({
           if (!ll) return null;
           const p = f.properties as { type?: string; date?: string; source?: string };
           return (
-            <CircleMarker key={`he${i}`} center={ll} radius={7} pathOptions={{ color: '#5B3FA0', weight: 2, dashArray: '3 3', fillColor: '#5B3FA0', fillOpacity: 0.35 }}>
+            <CircleMarker key={`he${i}`} center={ll} radius={7} pathOptions={{ color: '#000000', weight: 2, dashArray: '3 3', fillColor: '#FFFFFF', fillOpacity: 0.7 }}>
               <Tooltip>
                 {HIST_LABEL[p.type ?? ''] ?? 'Evento'} · {p.date?.slice(0, 4)} · fuente: {p.source}
               </Tooltip>
@@ -89,14 +89,14 @@ export default function MapView({
           );
         })}
 
-        {route && route.length > 1 && <Polyline positions={route} pathOptions={{ color: '#1E4FA8', weight: 5 }} />}
+        {route && route.length > 1 && <Polyline positions={route} pathOptions={{ color: '#000000', weight: 5, dashArray: '10 8' }} />}
 
         {points.map((p) => (
           <CircleMarker
             key={p.id}
             center={[p.lat, p.lon]}
-            radius={p.id === highlightPointId ? 12 : 9}
-            pathOptions={{ color: '#FFFFFF', weight: 3, fillColor: HEX[p.level], fillOpacity: 1 }}
+            radius={(p.id === highlightPointId ? 12 : 9) + (p.level === 'emergencia' ? 3 : 0)}
+            pathOptions={{ color: '#000000', weight: 2.5, fillColor: HEX[p.level], fillOpacity: 1 }}
             eventHandlers={onPointClick ? { click: () => onPointClick(p) } : undefined}
           >
             <Tooltip>
@@ -106,7 +106,7 @@ export default function MapView({
         ))}
 
         {me && (
-          <CircleMarker center={me} radius={8} pathOptions={{ color: '#FFFFFF', weight: 3, fillColor: '#1E4FA8', fillOpacity: 1 }}>
+          <CircleMarker center={me} radius={8} pathOptions={{ color: '#000000', weight: 5, fillColor: '#FFFFFF', fillOpacity: 1 }}>
             <Tooltip>Tú</Tooltip>
           </CircleMarker>
         )}

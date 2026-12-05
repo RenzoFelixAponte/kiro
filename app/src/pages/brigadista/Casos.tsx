@@ -38,7 +38,7 @@ export default function Casos() {
           </div>
           <Link to="/brigadista" className="chip" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>Mapa</Link>
         </div>
-        <div className="grid3" style={{ background: '#1C2B40', padding: 4, borderRadius: 12, gap: 6 }}>
+        <div className="grid3" style={{ background: '#fff', border: '2px solid #000', padding: 4, borderRadius: 14, gap: 6 }}>
           {TABS.map((t) => (
             <button key={t.id} className="chip" aria-pressed={tab === t.id} onClick={() => setTab(t.id)} style={{ borderRadius: 9 }}>{t.label}</button>
           ))}

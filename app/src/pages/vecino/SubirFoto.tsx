@@ -13,15 +13,15 @@ const TARGETS: { id: PointType; label: string }[] = [
   { id: 'cauce', label: 'Cauce o canal' },
 ];
 
-const SIGNALS: { id: Signal; level: 'CONTROL' | 'ALERTA' | 'ATENCIÓN' }[] = [
-  { id: 'normal', level: 'CONTROL' },
-  { id: 'barro', level: 'ALERTA' },
-  { id: 'nivel', level: 'ALERTA' },
-  { id: 'ruido', level: 'ALERTA' },
-  { id: 'caudal', level: 'ALERTA' },
-  { id: 'obstruido', level: 'ATENCIÓN' },
+const SIGNALS: { id: Signal; level: 'Control' | 'Alerta' | 'Atención' }[] = [
+  { id: 'normal', level: 'Control' },
+  { id: 'barro', level: 'Alerta' },
+  { id: 'nivel', level: 'Alerta' },
+  { id: 'ruido', level: 'Alerta' },
+  { id: 'caudal', level: 'Alerta' },
+  { id: 'obstruido', level: 'Atención' },
 ];
-const TAG_COLOR = { CONTROL: '#33404F', ALERTA: '#B42318', 'ATENCIÓN': '#9A5B00' };
+const TAG_COLOR = { Control: '#262626', Alerta: '#000000', 'Atención': '#000000' };
 
 export default function SubirFoto() {
   const { user } = useAuth();
@@ -140,7 +140,7 @@ export default function SubirFoto() {
               ))}
             </div>
 
-            <label className="choice center" style={{ height: 200, border: preview ? 'none' : '2px dashed #A9B3C1', justifyContent: 'center', padding: preview ? 0 : 12, overflow: 'hidden' }}>
+            <label className="choice center" style={{ height: 200, border: preview ? 'none' : '2px dashed #8F8F8F', justifyContent: 'center', padding: preview ? 0 : 12, overflow: 'hidden' }}>
               {preview ? (
                 <img src={preview} alt="Foto seleccionada" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12 }} />
               ) : (

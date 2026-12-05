@@ -81,4 +81,6 @@ export const api = {
   broadcast: (incidentId: string, input: BroadcastInput) =>
     request<Broadcast>('POST', `/incidents/${incidentId}/broadcast`, { ...input, confirm: true }),
   broadcastStatus: (id: string) => request<Broadcast>('GET', `/broadcasts/${id}`),
+  mensajeSugerido: (pointId: string, level?: string) =>
+    request<{ texto: string; origen: 'ia' | 'plantilla' }>('GET', `/incidents/${pointId}/mensaje-sugerido${qs({ nivel: level })}`),
 };

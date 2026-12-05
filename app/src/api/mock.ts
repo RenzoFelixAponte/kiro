@@ -330,6 +330,14 @@ export async function mockRequest<T>(method: string, fullPath: string, body?: un
     if (p) p.level = 'emergencia';
     return res({ incident_id: 'inc_09', families_impacted: Math.round(46 * factor), people_estimated: Math.round(180 * factor) });
   }
+  if (method === 'GET' && (m = path.match(/^\/incidents\/([\w-]+)\/mensaje-sugerido/))) {
+    // Simulado: sin IA en modo demo, se responde con la plantilla (misma regla que el backend).
+    const p = points.find((x) => x.id === m![1]);
+    const tipo = (p?.name ?? 'Huaico').replace(/^Quebrada |^Cauce |^Canal /, '').toLowerCase();
+    const etiqueta = levelFromScore(p?.score ?? 0) === 'emergencia' ? 'EMERGENCIA' : 'ALERTA';
+    const texto = `QUEBRADA ALERTA: ${etiqueta} por ${tipo} en ${p?.district ?? 'Piura'}. Aleje del cauce y suba a zona alta. Siga a las autoridades.`;
+    return res({ texto: texto.slice(0, 160), origen: 'plantilla' });
+  }
   if (method === 'POST' && (m = path.match(/^\/incidents\/([\w-]+)\/broadcast\/preview$/))) {
     const input = b as unknown as BroadcastInput;
     const counts = { vecinos_radio: 312, seguidores: 18, brigadistas: 24, autoridades: 8 };

@@ -69,6 +69,16 @@ Declarados para transparencia; ninguno recibe datos personales.
 - **Cloudinary** (opcional): almacén de fotos de vecinos.
 - **INEI**: Censo 2017 y mapa de pobreza, datos agregados por distrito.
 
+## Qué es real y qué es simulado
+
+Con la app en modo real (`app/.env.local` con `VITE_USE_MOCK=false` y `VITE_API_URL=http://localhost:8000`):
+
+- **Real:** login por SMS (código 123456), perfil con consentimiento de SMS, fotos de vecinos, regla de **3 vecinos distintos** que crea el incidente y avisa a la brigada, tablero y ranking (prioridad con datos INGEMMET), asignaciones, difusión con confirmación, tiempos de respuesta medidos (primera foto → difusión), capas de peligros históricos y zonas críticas de INGEMMET, geocodificación de calles.
+- **Simulado:** los SMS (no salen a celulares reales), los datos de INGEMMET de la demo son históricos.
+- **Sin dato, se muestra vacío o null:** familias y personas en el radio (no hay censo cargado), mapa de calor de viviendas, lluvia prevista (no hay conexión a Open-Meteo), vulnerabilidad de distrito (valor neutro). Las rutas son **línea recta**, marcadas como aproximadas: no hay red de calles cargada.
+
+Los paneles requieren sesión (la misma del login). Todo vive en memoria: al reiniciar el backend se borran las fotos, asignaciones y envíos.
+
 ## Aviso
 
 Los datos de peligros son históricos y se indican como tales en la app. Los SMS son simulados: no se envía ningún mensaje a celulares reales en la demo.

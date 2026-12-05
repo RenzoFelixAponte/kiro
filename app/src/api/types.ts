@@ -49,6 +49,7 @@ export interface PointSummary {
   level: Level;
   lat: number;
   lon: number;
+  district?: string;
   distance_m?: number;
   score?: number;
   is_official_critical?: boolean;

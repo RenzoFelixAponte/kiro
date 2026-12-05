@@ -16,7 +16,9 @@ from alertas.infraestructura.ingemmet import FuenteNoDisponible, IngemmetZonasEn
 from alertas.dominio.alerta import Alerta
 from alertas.dominio.prioridad import Factores
 from alertas.infraestructura.memoria import RepositorioAlertasMemoria, RepositorioIncidentesMemoria, RepositorioVecinosMemoria
+from alertas.infraestructura.ia_mensajes import modelo_desde_entorno
 from alertas.infraestructura.simulador_sms import SimuladorSMS
+from alertas.interfaces.panel import registrar_contrato_panel
 from alertas.interfaces.quebrada import registrar_contrato_vecino
 
 
@@ -156,7 +158,9 @@ def crear_app(sms: SimuladorSMS | None = None, vecinos: RepositorioVecinosMemori
 
     from pathlib import Path
     from alertas.infraestructura.almacen_imagenes import almacen_desde_entorno
+    app.state.vecinos = vecinos
     registrar_contrato_vecino(app, incidentes, almacen_desde_entorno(Path(__file__).resolve().parents[3]))
+    registrar_contrato_panel(app, incidentes, vecinos, sms, modelo_desde_entorno())
 
     @app.get("/mensajes-simulados")
     def mensajes() -> list[dict]:

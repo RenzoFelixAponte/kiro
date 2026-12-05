@@ -31,9 +31,9 @@ export default function Centro() {
         <div className="inner">
           <span className="brand">Quebrada Alerta</span>
           <nav aria-label="Secciones" className="row wrap" style={{ flex: 1, gap: 4 }}>
-            <a href="#mapa" style={{ color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: 14, padding: '10px 12px', borderRadius: 8, background: '#1C2B40' }}>Mapa de alerta</a>
-            <a href="#fotos" style={{ color: '#C9D2DE', textDecoration: 'none', fontWeight: 600, fontSize: 14, padding: '10px 12px' }}>Fotos ciudadanas</a>
-            <Link to="/autoridad" style={{ color: '#C9D2DE', textDecoration: 'none', fontWeight: 600, fontSize: 14, padding: '10px 12px' }}>Vista móvil</Link>
+            <a href="#mapa" style={{ color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: 14, padding: '10px 12px', borderRadius: 8, background: '#000000' }}>Mapa de alerta</a>
+            <a href="#fotos" style={{ color: '#D4D4D4', textDecoration: 'none', fontWeight: 600, fontSize: 14, padding: '10px 12px' }}>Fotos ciudadanas</a>
+            <Link to="/autoridad" style={{ color: '#D4D4D4', textDecoration: 'none', fontWeight: 600, fontSize: 14, padding: '10px 12px' }}>Vista móvil</Link>
           </nav>
         </div>
       </header>
@@ -51,7 +51,7 @@ export default function Centro() {
 
         <div className="kpis">
           <div className="stat"><span className="lbl">Fotos recibidas hoy</span><span className="num">{summary?.photos_today ?? '—'}</span></div>
-          <div className="stat"><span className="lbl">Puntos en Alerta o más</span><span className="num" style={{ color: '#B42318' }}>{summary?.points_alert ?? '—'}</span></div>
+          <div className="stat"><span className="lbl">Puntos en Alerta o más</span><span className="num" style={{ color: '#000000' }}>{summary?.points_alert ?? '—'}</span></div>
           <div className="stat"><span className="lbl">Puntos vigilados</span><span className="num">{summary?.points_monitored ?? '—'}</span></div>
           <div className="stat"><span className="lbl">Tiempo foto → brigada</span><span className="num">{summary?.avg_response_min != null ? `${summary.avg_response_min} min` : '—'}</span></div>
         </div>
@@ -73,14 +73,14 @@ export default function Centro() {
             {ranking.map((r) => (
               <div key={r.point.id} className="stack" style={{ border: '1px solid var(--line)', borderRadius: 12, padding: 12 }}>
                 <div className="row">
-                  <span style={{ width: 32, height: 32, borderRadius: 9, background: LEVEL_COLOR[r.point.level], color: r.point.level === 'atencion' || r.point.level === 'normal' ? '#0F1B2D' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>{r.rank}</span>
+                  <span style={{ width: 32, height: 32, borderRadius: 9, background: LEVEL_COLOR[r.point.level], color: r.point.level === 'atencion' || r.point.level === 'normal' ? '#000000' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>{r.rank}</span>
                   <div className="stack" style={{ gap: 1, flex: 1, minWidth: 0 }}>
                     <span className="strong" style={{ fontSize: 14 }}>{r.point.name}</span>
                     <span className="small muted">{r.why}</span>
                   </div>
                   <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 19 }}>{r.score}</span>
                 </div>
-                <span className="small strong" style={{ color: r.has_brigade ? 'var(--muted)' : '#B42318' }}>{r.status}</span>
+                <span className="small strong" style={{ color: r.has_brigade ? 'var(--muted)' : '#000000' }}>{r.status}</span>
               </div>
             ))}
           </section>
@@ -96,7 +96,7 @@ export default function Centro() {
               <div key={f.id} style={{ border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden' }}>
                 <PhotoBox height={120} alert={f.signal !== 'normal'} src={f.image_url || undefined} />
                 <div className="stack" style={{ padding: 10, gap: 3 }}>
-                  <span className="small strong" style={{ color: f.signal === 'normal' ? 'var(--ink-2)' : '#B42318' }}>{f.signal === 'normal' ? 'CONTROL' : 'ALERTA'}</span>
+                  <span className="small strong" style={{ color: f.signal === 'normal' ? 'var(--ink-2)' : '#000000' }}>{f.signal === 'normal' ? 'Control' : 'Alerta'}</span>
                   <span className="strong" style={{ fontSize: 14 }}>{SIGNAL_LABEL[f.signal]}</span>
                   <span className="small muted">{f.point_id.toUpperCase()} · {ago(f.taken_at)}</span>
                 </div>

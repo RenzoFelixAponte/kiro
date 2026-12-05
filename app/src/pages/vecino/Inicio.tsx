@@ -4,6 +4,7 @@ import { api } from '../../api/endpoints';
 import { USE_MOCK } from '../../api/client';
 import type { Feature, NearbyAlerts } from '../../api/types';
 import MapView, { PIURA_CENTER, getPosition } from '../../components/MapView';
+import Quebrada3D from '../../components/Quebrada3D';
 import { Icon, LevelBadge, LevelScale, VecinoNav, km } from '../../components/ui';
 import { useAuth } from '../../auth/AuthContext';
 
@@ -52,13 +53,22 @@ export default function Inicio() {
         </button>
       </header>
 
-      <div className="content">
+      <section className="hero compact" aria-label="Nivel de alerta de tu zona">
+        <Quebrada3D className="scene" level={level} />
+        <div className="readout">
+          <span className="sub">Tu zona</span>
+          <LevelBadge level={level} />
+        </div>
+      </section>
+
+      <div className="content cols">
+        <div className="col">
         {alerts?.rain_warning.active && (
           <div className="notice dark row" style={{ alignItems: 'flex-start' }}>
-            <Icon name="rain" size={22} color="#FDBA74" />
+            <Icon name="rain" size={22} color="#FFFFFF" />
             <div className="stack" style={{ gap: 2 }}>
               <span className="strong" style={{ fontSize: 15 }}>Aviso de lluvia vigente</span>
-              <span style={{ fontSize: 13, color: '#C9D2DE' }}>Fuente: {alerts.rain_warning.source}</span>
+              <span style={{ fontSize: 13, color: '#D4D4D4' }}>Fuente: {alerts.rain_warning.source}</span>
             </div>
           </div>
         )}
@@ -81,7 +91,7 @@ export default function Inicio() {
             onPointClick={(p) => navigate(`/vecino/punto/${p.id}`)}
           />
           <div className="legend">
-            <span><span className="dot" style={{ background: '#1E4FA8' }} />Tú</span>
+            <span><span className="dot" style={{ background: '#000000' }} />Tú</span>
             <span><span className="dot" style={{ background: 'var(--lvl-alerta)' }} />Punto crítico</span>
             <span><span className="dot" style={{ background: 'var(--lvl-atencion)' }} />En observación</span>
             <span><span className="dot" style={{ background: 'var(--history)', opacity: 0.6 }} />Evento anterior</span>
@@ -96,7 +106,8 @@ export default function Inicio() {
             </div>
           )}
         </section>
-
+        </div>
+        <div className="col">
         <Link className="btn primary block" style={{ minHeight: 60, fontSize: 17 }} to="/vecino/foto">
           <Icon name="camera" size={22} stroke={2.2} /> Subir foto de quebrada o río
         </Link>
@@ -125,6 +136,7 @@ export default function Inicio() {
             <LevelBadge level={p.level} />
           </Link>
         ))}
+        </div>
       </div>
       <VecinoNav />
     </div>

@@ -17,22 +17,24 @@ export const LEVEL_COLOR: Record<Level, string> = {
 };
 
 export function LevelBadge({ level }: { level: Level }) {
-  const dark = level === 'atencion' || level === 'normal';
   return (
-    <span className="badge" style={{ background: LEVEL_COLOR[level], color: dark ? '#0F1B2D' : '#fff' }}>
-      {LEVEL_LABEL[level].toUpperCase()}
+    <span className={`badge lv-${level}`}>
+      <i className="lvmark" aria-hidden="true" />
+      {LEVEL_LABEL[level]}
     </span>
   );
 }
 
+/** Escala de 4 barras que crecen: se llena hasta el nivel actual, como la señal del celular. */
 export function LevelScale({ level }: { level: Level }) {
   const levels: Level[] = ['normal', 'atencion', 'alerta', 'emergencia'];
+  const idx = levels.indexOf(level);
   return (
-    <div className="grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0,1fr))', gap: 4 }}>
-      {levels.map((l) => (
+    <div className="scale" role="img" aria-label={`Nivel ${LEVEL_LABEL[level]}, ${idx + 1} de 4`}>
+      {levels.map((l, i) => (
         <div key={l} className="stack" style={{ gap: 4 }}>
-          <span style={{ height: l === level ? 10 : 6, marginTop: l === level ? -2 : 0, borderRadius: 3, background: LEVEL_COLOR[l] }} />
-          <span className="small" style={{ fontWeight: l === level ? 700 : 400, color: l === level ? 'var(--ink)' : 'var(--muted)' }}>
+          <span className={`bar${i <= idx ? ' on' : ''}`} style={{ height: 8 + i * 8 }} />
+          <span className="small" style={{ fontWeight: i === idx ? 800 : 400, color: i === idx ? 'var(--ink)' : 'var(--muted)' }}>
             {LEVEL_LABEL[l]}
           </span>
         </div>

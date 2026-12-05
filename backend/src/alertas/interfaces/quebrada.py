@@ -6,6 +6,7 @@ y las zonas críticas de INGEMMET (data/zonas_piura.json). El código de la demo
 import json
 import math
 import secrets
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -16,6 +17,10 @@ from alertas.dominio.incidente import Incidente
 CODIGO_DEMO = "123456"
 ZONAS = json.loads((Path(__file__).resolve().parents[3] / "data" / "zonas_piura.json").read_text(encoding="utf-8"))
 NIVELES_ORDEN = ["normal", "atencion", "alerta", "emergencia"]
+# Regla de los vecinos: tres vecinos distintos con señal de agua/barro en el mismo punto, dentro de la ventana.
+SENALES_ALERTA = ("barro", "nivel", "caudal", "obstruido")
+VECINOS_PARA_ALERTA = 3
+VENTANA_MIN = 60
 
 
 def _distancia_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -27,7 +32,15 @@ def _distancia_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def _nivel_de_incidente(i: Incidente) -> str:
-    return "alerta" if i.origen == "brigada" else "atencion"
+    return "alerta" if i.origen in ("brigada", "vecinos") else "atencion"
+
+
+def _distrito_cercano(lat: float, lon: float) -> str:
+    """Distrito de la zona INGEMMET más cercana. Sin zonas cargadas, devuelve «Sin distrito»."""
+    if not ZONAS:
+        return "Sin distrito"
+    cercana = min(ZONAS, key=lambda z: _distancia_m(lat, lon, z["lat"], z["lon"]))
+    return cercana["distrito"]
 
 
 class OtpPedido(BaseModel):
@@ -54,14 +67,20 @@ class Perfil(BaseModel):
     district: str | None = None
     lat: float | None = None
     lon: float | None = None
+    sms_alerts: bool = False  # consentimiento para recibir alertas por SMS en su distrito
 
 
 def registrar_contrato_vecino(app, incidentes_repo, almacen=None) -> None:
     """Monta las rutas del contrato. `incidentes_repo` son los incidentes en vivo; `almacen` guarda las fotos."""
     subidas: dict[str, dict] = {}    # token de subida -> {content_type, image_url}
     fotos: list[dict] = []           # fotos registradas por vecinos
+    punto_incidente: dict[str, int] = {}  # punto que reportan vecinos -> id del incidente creado
+    # Los paneles (brigada y autoridad) leen estas mismas fotos y puntos.
+    app.state.fotos = fotos
+    app.state.punto_incidente = punto_incidente
     codigos = iter(range(100000, 999999))
     usuarios: dict[str, dict] = {}   # token -> usuario
+    app.state.usuarios = usuarios
     por_telefono: dict[str, dict] = {}
     pedidos: dict[str, str] = {}     # request_id -> teléfono
     router = APIRouter()
@@ -108,6 +127,9 @@ def registrar_contrato_vecino(app, incidentes_repo, almacen=None) -> None:
         u.update(name=p.name, role=p.role, district=p.district, lat=p.lat, lon=p.lon)
         # Por defecto todos quedan aprobados (demo). Para exigir aprobación, cambiar aquí a "pendiente_aprobacion".
         u["status"] = "activo"
+        # Solo quien acepta explícitamente las alertas por SMS entra a la lista de envío.
+        if p.sms_alerts and p.district:
+            app.state.vecinos.registrar(u["id"], u["phone"], p.district, p.lat, p.lon)
         return u
 
     @router.get("/alerts/nearby")
@@ -214,14 +236,36 @@ def registrar_contrato_vecino(app, incidentes_repo, almacen=None) -> None:
     @router.post("/photos")
     def registrar_foto(f: NuevaFoto, request: Request) -> dict:
         usuario = usuario_actual(request)
-        foto = {"id": secrets.token_hex(6), "usuario": usuario["id"], **f.model_dump()}
+        ahora = datetime.now(timezone.utc)
+        foto = {"id": secrets.token_hex(6), "usuario": usuario["id"], "recibida_en": ahora.isoformat(), **f.model_dump()}
         fotos.append(foto)
         codigo = str(next(codigos))
-        recientes = sum(1 for x in fotos if x["point_id"] == f.point_id)
-        nivel = "atencion" if recientes < 3 else "alerta"
+
+        # Fotos recientes de este punto con señal de agua: son las que cuentan para la regla de los vecinos.
+        limite = ahora - timedelta(minutes=VENTANA_MIN)
+        recientes = [x for x in fotos
+                     if x["point_id"] == f.point_id and x["signal"] in SENALES_ALERTA
+                     and datetime.fromisoformat(x["recibida_en"]) >= limite]
+        vecinos_distintos = {x["usuario"] for x in recientes}
+
+        incidente_id = punto_incidente.get(f.point_id)
+        creado = False
+        if incidente_id is None and len(vecinos_distintos) >= VECINOS_PARA_ALERTA and f.lat is not None and f.lon is not None:
+            primera = min(datetime.fromisoformat(x["recibida_en"]) for x in recientes)
+            nuevo = incidentes_repo.guardar(Incidente(
+                incidentes_repo.siguiente_id(), tipo="Agua turbia o barro en la quebrada",
+                distrito=_distrito_cercano(f.lat, f.lon), region="Piura", lat=f.lat, lon=f.lon,
+                fuente="vecinos", origen="vecinos", primera_senal=primera.isoformat()))
+            punto_incidente[f.point_id] = nuevo.id
+            incidente_id = nuevo.id
+            creado = True
+
+        nivel = "alerta" if incidente_id is not None else "atencion"
         return {"photo_id": foto["id"], "code": codigo,
-                "point": {"id": f.point_id, "level": nivel, "score": min(1.0, recientes / 5), "photos_last_hour": recientes},
-                "brigade_notified": False}
+                "point": {"id": str(incidente_id) if incidente_id is not None else f.point_id, "level": nivel,
+                          "score": min(1.0, len(vecinos_distintos) / VECINOS_PARA_ALERTA),
+                          "photos_last_hour": len(recientes)},
+                "brigade_notified": creado}
 
     @router.get("/geocode")
     def buscar_calle(q: str) -> dict:

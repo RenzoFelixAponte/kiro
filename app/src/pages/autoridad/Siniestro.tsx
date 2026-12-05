@@ -33,6 +33,7 @@ export default function Siniestro() {
   const [incident, setIncident] = useState<Incident | null>(null);
   const [audience, setAudience] = useState<Audience[]>(['vecinos_radio', 'seguidores', 'brigadistas', 'autoridades']);
   const [message, setMessage] = useState('');
+  const [origenTexto, setOrigenTexto] = useState<'ia' | 'plantilla' | null>(null);
   const [preview, setPreview] = useState<BroadcastPreview | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [broadcast, setBroadcast] = useState<Broadcast | null>(null);
@@ -41,11 +42,13 @@ export default function Siniestro() {
 
   useEffect(() => { api.point(pointId).then(setPoint).catch((e) => setError(e.message)); }, [pointId]);
 
+  // Texto del SMS: la IA lo propone (o la plantilla si no hay clave). El nivel es el real del caso, no uno fijo.
   useEffect(() => {
     if (!point) return;
-    const t = TYPES.find((x) => x.id === type)!.label.toUpperCase();
-    setMessage(noAccents(`QUEBRADA ALERTA: EMERGENCIA por ${t.toLowerCase()} en ${point.name}, ${point.district}. Alejate del cauce y sube a zona alta. Refugio: [nombre]. Info: [link]`));
-  }, [point, type]);
+    api.mensajeSugerido(point.id, point.level)
+      .then((s) => { setMessage(noAccents(s.texto)); setOrigenTexto(s.origen); })
+      .catch((e) => setError((e as Error).message));
+  }, [point]);
 
   // Previsualización de destinatarios cada vez que cambia la audiencia o el mensaje
   useEffect(() => {
@@ -140,10 +143,10 @@ export default function Siniestro() {
               </label>
             ))}
             <label className="field">
-              Mensaje
+              Mensaje {origenTexto === 'ia' ? '· redactado con IA, revísalo' : origenTexto === 'plantilla' ? '· plantilla' : ''}
               <textarea className="input" rows={4} style={{ fontFamily: 'ui-monospace, monospace', fontSize: 13 }} value={message} onChange={(e) => setMessage(noAccents(e.target.value))} />
             </label>
-            <span className="small" style={{ color: message.length > 160 ? '#B42318' : 'var(--muted)' }}>
+            <span className="small" style={{ color: message.length > 160 ? '#000000' : 'var(--muted)' }}>
               {message.length}/160 caracteres · {preview?.segments_per_sms ?? 1} SMS por persona
             </span>
           </div>
@@ -157,7 +160,7 @@ export default function Siniestro() {
         <div className="content" style={{ paddingTop: 16 }}>
           <div className="card">
             <span className="strong" style={{ fontSize: 18 }}>{broadcast.status === 'completado' ? 'Alerta enviada' : 'Enviando alerta…'}</span>
-            <div style={{ height: 8, borderRadius: 4, background: '#E9EDF1', overflow: 'hidden' }}>
+            <div style={{ height: 8, borderRadius: 4, background: '#F0F0F0', overflow: 'hidden' }}>
               <div style={{ height: 8, width: broadcast.status === 'completado' ? '100%' : '35%', background: 'var(--ok)', transition: 'width .6s' }} />
             </div>
             <div className="between small">
@@ -167,7 +170,7 @@ export default function Siniestro() {
           </div>
           <span className="eyebrow">Así lo recibe un vecino</span>
           <div style={{ background: 'var(--ink)', borderRadius: 22, padding: 16 }}>
-            <div style={{ background: '#2A3A52', color: '#fff', borderRadius: '4px 16px 16px 16px', padding: 12, fontSize: 14, lineHeight: 1.45 }}>{message}</div>
+            <div style={{ background: '#000000', color: '#fff', borderRadius: '4px 16px 16px 16px', padding: 12, fontSize: 14, lineHeight: 1.45 }}>{message}</div>
           </div>
           <Link className="btn dark block" to="/autoridad">Volver al tablero</Link>
         </div>
