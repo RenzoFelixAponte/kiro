@@ -55,7 +55,7 @@ export default function Vigilancia() {
             </div>
             <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45 }}>
               {point.photos_last_hour > 0
-                ? `${point.photos_last_hour} fotos de alerta en la última hora. Puntaje ${point.score}/100.`
+                ? <>{point.photos_last_hour} fotos de alerta en la última hora. Puntaje <strong style={{ color: point.level === 'alerta' || point.level === 'emergencia' ? 'var(--emergency-ink)' : 'var(--ink)' }}>{point.score}/100</strong>.</>
                 : 'Sin fotos de alerta en la última hora.'}
             </p>
             <div className="row wrap" style={{ gap: 6 }}>
